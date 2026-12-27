@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jarvis AI</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="Workspace sidebar">
+      <div class="sidebar-brand">
+        <img src="/logo.png" alt="Jarvis AI logo" class="sidebar-logo">
+        <span class="sidebar-brand-name">Jarvis AI</span>
+      </div>
+
+      <button type="button" class="new-chat-btn" id="newChatBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>New chat</span>
+      </button>
+
+      <div class="search-box">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="chatSearchInput"
+          placeholder="Search chats..."
+          autocomplete="off"
+          aria-label="Search chats"
+        >
+      </div>
+
+      <nav class="conversation-list" id="conversationList" aria-label="Chat history"></nav>
+
+      <div class="sidebar-panels">
+        <section class="sidebar-group">
+          <div class="sidebar-group-header">
+            <button type="button" class="group-toggle" id="docsToggleBtn" aria-expanded="true">
+              <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+              <span>Documents</span>
+              <span class="group-count" id="docsCount">0</span>
+            </button>
+            <button type="button" class="mini-btn" id="uploadPdfBtn" title="Upload PDF">+ PDF</button>
+            <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" hidden>
+          </div>
+          <div class="sidebar-sublist" id="documentList"></div>
+        </section>
+
+        <section class="sidebar-group">
+          <div class="sidebar-group-header">
+            <button type="button" class="group-toggle" id="memoryToggleBtn" aria-expanded="true">
+              <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+              <span>Memory</span>
+              <span class="group-count" id="memoryCount">0</span>
+            </button>
+          </div>
+          <div class="sidebar-sublist" id="memoryList"></div>
+        </section>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-panel">
+      <header class="header">
+        <div class="header-left">
+          <button type="button" class="icon-btn sidebar-toggle-btn" id="menuBtn" aria-label="Toggle sidebar" title="Toggle sidebar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+          </button>
+
+          <img src="/logo.png" alt="Jarvis AI logo" class="header-logo">
+          <div class="brand-text">
+            <h1 class="brand-title">Jarvis AI</h1>
+            <span class="brand-subtitle">Local &middot; Offline</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button type="button" class="icon-btn voice-mode-btn" id="voiceModeBtn" aria-label="Hands-free voice mode" title="Hands-free voice mode">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="10" x2="4" y2="14"></line>
+              <line x1="8" y1="6" x2="8" y2="18"></line>
+              <line x1="12" y1="3" x2="12" y2="21"></line>
+              <line x1="16" y1="6" x2="16" y2="18"></line>
+              <line x1="20" y1="10" x2="20" y2="14"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn settings-btn" id="settingsBtn" aria-label="Settings" title="Settings">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="Switch to light theme" title="Switch theme">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn stats-btn" id="statsBtn" aria-expanded="false" aria-label="Timing dashboard" title="Timing dashboard">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="wake-btn" id="wakeBtn" aria-pressed="false" aria-label="Enable wake word" title="Wake word (off by default)">
+            <span class="wake-dot" id="wakeDot" aria-hidden="true"></span>
+            <span id="wakeLabel">Wake off</span>
+          </button>
+
+          <button type="button" class="icon-btn mute-btn" id="muteBtn" aria-pressed="false" aria-label="Mute voice replies" title="Mute voice replies">
+            <svg class="icon-unmuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <div class="status-pill" id="statusPill" title="Ollama status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Checking...</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="alert-host" id="alertHost" aria-live="assertive"></div>
+
+      <section class="metrics-panel" id="metricsPanel" hidden aria-label="Performance timings">
+        <div class="metrics-header">
+          <span class="metrics-title">Timing Dashboard</span>
+          <div class="metrics-actions">
+            <button type="button" class="mini-btn" id="clearMetricsBtn">Clear</button>
+            <button type="button" class="delete-btn" id="closeMetricsBtn" aria-label="Close dashboard" title="Close">&times;</button>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Speech recognition</span>
+            <span class="metric-value" id="metricSttLast">--</span>
+            <span class="metric-avg" id="metricSttAvg">avg --</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Model first reply</span>
+            <span class="metric-value" id="metricTtftLast">--</span>
+            <span class="metric-avg" id="metricTtftAvg">avg --</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Total reply time</span>
+            <span class="metric-value" id="metricTotalLast">--</span>
+            <span class="metric-avg" id="metricTotalAvg">avg --</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Speech output</span>
+            <span class="metric-value" id="metricTtsLast">--</span>
+            <span class="metric-avg" id="metricTtsAvg">avg --</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">First sound delay</span>
+            <span class="metric-value" id="metricFirstSoundLast">--</span>
+            <span class="metric-avg" id="metricFirstSoundAvg">avg --</span>
+          </div>
+        </div>
+      </section>
+
+      <main class="chat-scroll" id="chatScroll">
+        <div class="chat-container" id="chatContainer">
+          <section class="welcome" id="welcomeScreen">
+            <div class="welcome-glow">
+              <img src="/logo.png" alt="Jarvis AI logo" class="welcome-logo">
+            </div>
+            <h2 id="welcomeGreeting">How can I help today?</h2>
+            <p class="welcome-sub">Private, offline chat, voice, actions, and document answers right on your laptop.</p>
+
+            <div class="suggestion-grid" id="suggestionGrid">
+              <button type="button" class="suggestion-card" data-prompt="What is my battery, charging status, CPU, and RAM usage?">
+                <span class="suggestion-title">System status</span>
+                <span class="suggestion-desc">Check battery, charging state, CPU, and RAM</span>
+              </button>
+              <button type="button" class="suggestion-card" data-prompt="Summarise my uploaded PDF document">
+                <span class="suggestion-title">Summarize a PDF</span>
+                <span class="suggestion-desc">Get key points with exact page citations</span>
+              </button>
+              <button type="button" class="suggestion-card" data-prompt="Set a timer for 5 minutes labeled Break">
+                <span class="suggestion-title">Set a timer</span>
+                <span class="suggestion-desc">5-minute break timer with chime and speech</span>
+              </button>
+              <button type="button" class="suggestion-card" data-prompt="Please remember that I prefer concise bullet points">
+                <span class="suggestion-title">Save a memory</span>
+                <span class="suggestion-desc">Remember a preference across conversations</span>
+              </button>
+            </div>
+          </section>
+          <div class="messages" id="messages"></div>
+        </div>
+      </main>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea
+            id="messageInput"
+            rows="1"
+            placeholder="Message Jarvis AI..."
+            autocomplete="off"
+            spellcheck="true"
+            aria-label="Message Jarvis AI"
+          ></textarea>
+
+          <div class="composer-toolbar">
+            <div class="composer-left">
+              <button type="button" class="tool-btn attach-btn" id="attachPdfBtn" aria-label="Attach PDF" title="Attach PDF">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                </svg>
+                <span>Attach PDF</span>
+              </button>
+            </div>
+
+            <div class="composer-actions">
+              <button type="button" class="action-btn mic-btn" id="micBtn" aria-label="Click to talk" title="Click to talk">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                  <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+              </button>
+
+              <button type="button" class="action-btn stop-btn" id="stopBtn" hidden aria-label="Stop reply and speech" title="Stop reply and speech">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="5" y="5" width="14" height="14" rx="2.5"></rect>
+                </svg>
+              </button>
+
+              <button type="submit" class="action-btn send-btn" id="sendBtn" disabled aria-label="Send message" title="Send">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="19" x2="12" y2="5"></line>
+                  <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </form>
+        <p class="composer-hint" id="composerHint">Enter to send &middot; Click mic to talk &middot; Shift+Enter for newline</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Sidebar chat options popover -->
+  <div class="chat-menu" id="chatMenu" role="menu" hidden>
+    <button type="button" class="chat-menu-item" id="chatMenuPin" role="menuitem">
+      <span id="chatMenuPinLabel">Pin</span>
+      <kbd>P</kbd>
+    </button>
+    <button type="button" class="chat-menu-item" id="chatMenuRename" role="menuitem">
+      <span>Rename</span>
+      <kbd>R</kbd>
+    </button>
+    <button type="button" class="chat-menu-item" id="chatMenuExport" role="menuitem">
+      <span>Export</span>
+    </button>
+    <div class="chat-menu-divider" role="separator"></div>
+    <button type="button" class="chat-menu-item danger" id="chatMenuDelete" role="menuitem">
+      <span>Delete</span>
+      <kbd>Backspace</kbd>
+    </button>
+  </div>
+
+  <!-- Delete chat confirmation modal -->
+  <div class="modal-backdrop" id="deleteChatModal" hidden>
+    <div class="modal-card delete-modal-card" role="dialog" aria-modal="true" aria-labelledby="deleteChatTitle">
+      <div class="modal-header">
+        <h2 id="deleteChatTitle">Delete chat?</h2>
+        <button type="button" class="delete-btn modal-close" id="closeDeleteChatBtn" aria-label="Close" title="Close">&times;</button>
+      </div>
+      <p class="delete-modal-text" id="deleteChatText">This conversation will be permanently removed.</p>
+      <div class="modal-footer">
+        <button type="button" class="confirm-btn secondary" id="cancelDeleteChatBtn">Cancel</button>
+        <button type="button" class="confirm-btn danger-fill" id="confirmDeleteChatBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drag and drop PDF overlay -->
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div class="drop-card">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="12" y1="18" x2="12" y2="12"></line>
+        <polyline points="9 15 12 12 15 15"></polyline>
+      </svg>
+      <span>Drop PDF to add to Jarvis AI</span>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h2 id="settingsTitle">Settings</h2>
+        <button type="button" class="delete-btn modal-close" id="closeSettingsBtn" aria-label="Close settings" title="Close">&times;</button>
+      </div>
+
+      <div class="setting-field">
+        <label for="voiceSpeedInput">
+          <span>Voice speed</span>
+          <span class="setting-value" id="voiceSpeedValue">1.0x</span>
+        </label>
+        <div class="speed-row">
+          <input type="range" id="voiceSpeedInput" min="0.6" max="1.8" step="0.1" value="1.0">
+          <button type="button" class="mini-btn" id="testVoiceBtn">Test</button>
+        </div>
+      </div>
+
+      <div class="setting-field">
+        <label for="customInstructionsInput">Custom instructions</label>
+        <textarea
+          id="customInstructionsInput"
+          rows="4"
+          maxlength="2000"
+          placeholder="Example: Keep replies concise and use plain language."
+        ></textarea>
+      </div>
+
+      <div class="setting-field">
+        <span>Theme</span>
+        <div class="theme-segmented">
+          <button type="button" class="seg-btn" id="themeDarkBtn" data-set-theme="dark">Dark</button>
+          <button type="button" class="seg-btn" id="themeLightBtn" data-set-theme="light">Light</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="settings-status" id="settingsStatus"></span>
+        <button type="button" class="confirm-btn secondary" id="cancelSettingsBtn">Cancel</button>
+        <button type="button" class="confirm-btn primary" id="saveSettingsBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hands-free Voice Mode Overlay -->
+  <div class="voice-mode-overlay" id="voiceModeOverlay" hidden aria-label="Hands-free voice mode">
+    <div class="voice-mode-top">
+      <img src="/logo.png" alt="Jarvis AI logo" class="voice-mode-logo">
+      <span class="voice-mode-brand">Jarvis Voice Mode</span>
+    </div>
+
+    <div class="voice-orb-stage">
+      <div class="voice-orb idle" id="voiceOrb" aria-hidden="true">
+        <div class="orb-ring"></div>
+        <div class="orb-ring ring-2"></div>
+        <div class="orb-core">
+          <div class="orb-bars">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+      <div class="voice-mode-state" id="voiceModeState">Listening...</div>
+      <p class="voice-mode-caption" id="voiceModeCaption">Speak anytime. Pause when you're done.</p>
+    </div>
+
+    <button type="button" class="voice-exit-btn" id="exitVoiceModeBtn">
+      Exit Voice Mode
+    </button>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

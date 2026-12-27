@@ -1,0 +1,12 @@
+{
+  "notepad": "notepad.exe",
+  "calculator": "calc.exe",
+  "paint": "mspaint.exe",
+  "file explorer": "explorer.exe",
+  "explorer": "explorer.exe",
+  "task manager": "taskmgr.exe",
+  "snipping tool": "snippingtool.exe",
+  "settings": "ms-settings:",
+  "clock": "ms-clock:",
+  "edge": "msedge.exe"
+}
