@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis AI: Offline Voice Assistant by Diddi Hemanth</title>
+<meta name="description" content="Jarvis AI is an offline voice assistant built with Python, FastAPI and Ollama, with wake word, tool calling and PDF question answering.">
+<link rel="icon" href="logo.png">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#08090f;color:#f2f3ed;font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:48px 20px}
+h1{font-size:2.4rem;line-height:1.2;margin:16px 0 8px}
+h2{margin-top:48px}
+p,li{color:#c3c8da}
+a{color:#80a6ff}
+.logo{width:88px;border-radius:20px}
+.btn{display:inline-block;background:#3c62e4;color:#fff;padding:11px 22px;border-radius:10px;text-decoration:none;margin-top:12px}
+video{width:100%;border-radius:12px;background:#0d101b}
+pre{background:#0d101b;padding:16px;border-radius:10px;overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="logo.png" alt="Jarvis AI logo">
+<h1>Jarvis AI, a voice assistant that runs on your laptop</h1>
+<p>Say “Hey Jarvis” and ask. After setup it works offline, with no API keys.</p>
+<a class="btn" href="https://github.com/diddihemanth/jarvis-ai">View the code on GitHub</a>
+
+<h2>Demo</h2>
+<video controls preload="metadata" src="demo.mp4">Your browser can’t play this video.</video>
+
+<h2>What it does</h2>
+<ul>
+<li>Listens through a wake word or mic button, and speaks its replies.</li>
+<li>Opens allowed apps, sets timers and reminders, takes notes and reports system status.</li>
+<li>Asks for confirmation before changing or deleting saved items.</li>
+<li>Answers questions about your PDFs and cites pages.</li>
+<li>Remembers facts when you ask, and lets you delete them.</li>
+</ul>
+
+<h2>Built with</h2>
+<p>Python, FastAPI, Ollama (qwen3:4b-instruct), ONNX Whisper, Piper, openWakeWord, ChromaDB and SQLite.</p>
+
+<h2>Run it</h2>
+<p>You need Windows, Python 3.11 and Ollama. The <a href="https://github.com/diddihemanth/jarvis-ai#readme">README</a> has the full setup steps.</p>
+
+<h2>Made by</h2>
+<p><a href="https://github.com/diddihemanth">Diddi Hemanth</a></p>
+</main>
+</body>
+</html>
